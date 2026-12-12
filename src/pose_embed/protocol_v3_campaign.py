@@ -222,8 +222,8 @@ class CapacityReceipt(AdmissionReceipt):
             200 * 2**30 + 1.25 * self.remaining_peak_bytes
         ):
             raise ValueError("campaign storage reserve is insufficient")
-        if self.final_lock_date > date(2026, 11, 29) or (
-            self.novel_completion_date > date(2026, 12, 6)
+        if self.final_lock_date > date(2026, 12, 23) or (
+            self.novel_completion_date > date(2027, 1, 5)
             or self.novel_completion_date < self.final_lock_date
         ):
             raise ValueError("campaign forecast misses the protected deadlines")
@@ -423,10 +423,12 @@ def _validate_capacity_availability(root, capacity, *, as_of=None):
         for day, hours in availability.guaranteed_weekly_hours.items()
         if week_start <= day <= capacity.novel_completion_date
     )
+    delivery_start = capacity.novel_completion_date + timedelta(days=1)
+    delivery_end = capacity.novel_completion_date + timedelta(days=12)
     delivery_hours = sum(
         hours
         for day, hours in availability.guaranteed_weekly_hours.items()
-        if date(2026, 12, 7) <= day <= date(2026, 12, 18)
+        if delivery_start <= day <= delivery_end
     )
     delivery_work = capacity.researcher_work_hours["final_analysis_delivery"]
     before_work = sum(capacity.researcher_work_hours.values()) - delivery_work

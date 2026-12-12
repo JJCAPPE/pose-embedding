@@ -5,7 +5,52 @@ govern these commands. Use a clean committed release, Python 3.11 and the locked
 environment. Perform tensor processing only inside Grid Engine allocations.
 Historical releases, artifacts and run manifests remain immutable.
 
-**November 14 current runtime authorization:**
+**December 12 current runtime and schedule authorization:**
+[ADR0014](../decisions/0014-december-timeline-and-runtime-qualification.md)
+authorizes updated protected calendar bounds (`final_lock_date <= 2026-12-23`,
+`novel_completion_date <= 2027-01-05`, and a 12-day post-compute delivery window
+`[novel_completion_date + 1 day, novel_completion_date + 12 days]`), a
+four-allocation post-opening L40S execution schedule within ordinary public
+`36:00:00` limits, and bounded runtime qualification of the updated RHEL 8.10
+node profile (`Linux-4.18.0-553.193.1.el8_10.x86_64-x86_64-with-glibc2.28`,
+`libc` `d0b0d75395a0bc88265e35ee514f7a331bf64c1348d09215174d9386073d5972`,
+`libm` `f426bee68a8587bda8bfa971d5fd9740d72d7f3d8ebeb5cfd44cb395ca798610`)
+derived from accepted CPU `8621649`. Complete CPU initialization/geometry/pytest
+and bounded 48-sample/12-layer L40S parity qualification precede genuine Week 5
+admission. ADR0012 preserves all accepted historical evidence without
+regeneration.
+
+## Local SSH password handoff
+
+On the local Mac, run this in your own Terminal and enter the password at the
+hidden prompt (never send it in chat):
+
+```bash
+python3 /Users/giacomo/dev/pose-embed/scripts/scc_password.py --store
+```
+
+The helper stores the raw password at `~/.config/pose-embed/scc-password`,
+outside the repository, with directory mode `700` and file mode `600`. Use
+`--store` again to replace it, or remove that file to revoke local access. Do
+not source, print, export, upload or copy the file into the repository or SCC.
+
+For an authorized connection, start SSH from the local `remote` tmux session,
+reusing the verified SCC username and host:
+
+```bash
+SSH_ASKPASS="$PWD/scripts/scc_password.py" SSH_ASKPASS_REQUIRE=force \
+  ssh -o StrictHostKeyChecking=yes -o NumberOfPasswordPrompts=1 \
+  -o PreferredAuthentications=keyboard-interactive \
+  YOUR_SCC_USERNAME@scc1.bu.edu
+```
+
+OpenSSH consumes the helper's output through a private pipe; do not invoke its
+askpass mode directly or capture/log its output. Unrecognized prompts,
+including Duo choices, require a separate hidden response in the terminal.
+Inspect actual session state before acting; never restart a working session or
+active job.
+
+**November 14 historical runtime authorization:**
 [ADR0013](../decisions/0013-kernel-184-qualification.md) authorizes only the exact
 553.184.2 kernel substitution in accepted CPU 8561360's full profile, with every
 other field fixed. Fresh CPU initialization/43-panel geometry qualification and

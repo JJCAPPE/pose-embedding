@@ -2,29 +2,132 @@
 
 These rules apply to every automated or human change in this repository.
 
+## Journal, publication and Git identity
+
+- Keep the existing research journal at `journal/journal.tex` up to date as
+  work proceeds. Add dated entries for proceedings and progress, issues and
+  failed attempts, ideas, decisions and their reasons, and next steps. Link
+  supporting evidence and distinguish proposed ideas from tested findings;
+  never invent results, time spent or researcher reflections. Preserve earlier
+  entries and follow `journal/README.md` when rebuilding the document.
+- Keep GitHub and the public tracker site up to date with verified work,
+  accepted milestones, consequential blocker changes and closure. Commit and
+  push completed, verified repository changes through the existing branch/PR
+  workflow, and publish relevant tracker/site updates using existing commands.
+  Follow the publication cadence below: batch related updates, preserve guarded
+  writes and verify the remote commit and live result. Do not redeploy solely
+  for intermediate probes or unchanged status.
+- Keep journal entries, commits and public updates within the data, licensing
+  and privacy boundaries below. Publish only public-safe summaries; never copy
+  private activity logs or owner identity into public loaders or exports.
+- Use `JJCAPPE <giacomo.cappelletto@icloud.com>` as both the author and committer
+  for commits created locally, unless the researcher explicitly requests a
+  different identity. Check `git var GIT_AUTHOR_IDENT` and
+  `git var GIT_COMMITTER_IDENT` before committing and verify the resulting
+  commit. Use repository-local Git configuration if correction is needed;
+  never substitute an agent/bot identity or change global Git configuration.
+- At handoff, state what was journaled, committed, pushed and published, and
+  report any unfinished synchronization or access blocker accurately.
+
+## Research execution boundaries
+
+For weekly or multi-stage research work:
+
+- Start with a short checklist of the requested outcome, required acceptance
+  evidence, explicit non-goals, current blocker and next unmet prerequisite.
+  Derive completion from the canonical plan/protocol and authorized decisions.
+  Use the existing execution record; do not create another planning system.
+- Tie each change, job, diagnostic or review to a named requirement, an observed
+  blocker or verification of changed behavior. Prefer the next action that can
+  produce accepted evidence. Tooling, test counts and publication activity do
+  not establish research completion. Do not expand into later experimental
+  stages or unrelated improvements.
+- Reuse existing commands and reviewed helpers. Add operational code only for
+  a demonstrated missing capability; explain the gap before implementing the
+  smallest fix. Do not build a new launcher/verifier/staging framework per
+  attempt or add approval gates solely because an earlier agent invented them.
+  Preserve frozen source and historical tools; use the authorized correction
+  path when an immutable tool is defective.
+- Before treating a script failure as a scientific blocker, identify the
+  canonical requirement it protects and distinguish a bookkeeping defect from
+  failed scientific evidence. Never waive an actual protocol check, numerical
+  tolerance, independent validation, access boundary or retention requirement
+  to simplify execution. Research changes require an authorized amendment.
+- Before each allocated diagnostic, state the hypothesis, smallest decisive
+  comparison and how either outcome changes the next action. Verify that the
+  intended intervention actually occurred. After two consecutive allocated
+  diagnostic attempts on the same blocker that neither narrow its cause nor
+  unblock a prerequisite, stop further diagnostic jobs/tool-building for that
+  blocker. Report the evidence, schedule/resource impact and one recommended
+  next approach for a researcher decision. Carry this count across handoffs;
+  continue other independent authorized work. Ordinary local fix/test cycles
+  are not allocated diagnostic attempts.
+- Run checks appropriate to the change and all required stage validations.
+  Repeat broader tests/reviews only for changed inputs, a failure or a specific
+  unresolved risk. Required fresh resource, identity and authorization checks
+  and independent recertification remain mandatory.
+- Reconcile stale tracker state at takeover, then publish accepted task/gate
+  milestones, consequential blocker changes and closure. Record intermediate
+  submissions, probes and metadata recovery in the operational log; do not
+  redeploy solely for those events or unchanged status. Batch related public
+  updates, preserve guarded writes, and verify the published result.
+- Maintain one concise current-state checkpoint in the existing handoff/status
+  mechanism: accepted evidence links, active job/release, blocker, next action
+  and next check time. Preserve immutable history without copying it into every
+  plan, decision record and prompt. On resume, reconcile current instructions,
+  receipts and actual execution state before acting; a saved command is not
+  proof that it remains safe or unexecuted.
+- Keep one SCC controller. Delegate only bounded work with an explicit output
+  and no overlapping remote control. Follow the SCC runbook for allocations,
+  locks, storage and polling; never create a duplicate monitor or resume a
+  user-paused process without authorization. Keep disposable scratch separate
+  from retained evidence and never delete evidence to make space.
+
 ## SCC completion alerts and continuation
 
 - Every authorized long-running SCC GPU job and dependent CPU validator must
-  have its job ID, launch receipt, sole controller and next eligible check in
-  the existing handoff before control is released. Reuse the existing Week 5
-  automation; do not create a second watcher, connection or monitor.
-- At a permitted scheduled check, retain terminal `qacct` evidence and send a
-  local Mac alert with `scripts/operations/notify_scc_job.py` from the current
-  research worktree. Follow the [notification procedure](docs/protocol/scc-v3-runbook.md#mac-job-alerts-and-continuation).
-  Keep its deduplication receipts outside Git. Notify on completion or failure,
-  never on unchanged queued/running status. Scheduler disappearance alone is
-  not terminal evidence; an alert is not scientific acceptance.
-- The same controller must review the retained evidence and continue the next
-  authorized prerequisite, or record the required researcher action. Preserve
-  all acceptance gates, pause rules and the ban on later scientific stages.
-- These alerts use the existing hourly observation schedule, not instant SCC
-  push. The Mac must be awake with Codex running; notification permission and
-  Focus settings affect banners. Do not claim delivery from an exit-zero
-  notification command alone. Test the visible alert when installing it.
-- Respect explicit pauses. At earned Week 5 closure or a researcher-action
-  blocker with no independent work, pause the same automation and verify its
-  saved state. Do not install email credentials or new notification services
-  for the Mac-only workflow.
+  have its job ID, launch receipt, research worktree, sole controller and
+  earliest eligible check in the existing handoff before control is released.
+  Keep the legacy Week 5 Codex automation paused. Observe scheduler metadata
+  without a model while a job is queued or running.
+- Retain validated terminal `qacct` output outside Git and send a deduplicated
+  native Mac alert via `scripts/operations/notify_scc_job.py` when desired
+  (or use the optional local watcher if armed). Scheduler disappearance alone
+  is never terminal evidence.
+- The active controller reconciles the private handoff, launch receipt,
+  terminal accounting and actual SCC state before acting. It reviews the
+  required independent evidence before the next authorized prerequisite or
+  records the researcher action needed. Preserve the scientific acceptance
+  gates and the ban on later stages. An alert or successful scheduler exit does
+  not accept scientific evidence.
+- At an explicit pause, earned closure or researcher-action blocker with no
+  independent work, disarm the watcher and verify its state. Stop only a
+  confirmed foreground metadata wait in the SCC pane. Never interrupt the
+  experiment, restart a working SSH session or resume paused work without
+  researcher direction. Keep the Mac and its existing SCC session available
+  while waiting, and verify visible notifications during setup.
+
+## Local SCC authentication
+
+- On 2026-10-28 the researcher confirmed that the SCC password was saved at
+  `~/.config/pose-embed/scc-password` and authorized its use for requested SCC
+  connections. Check availability and the helper's ownership/permission checks
+  without displaying its contents. Never print, source, export, commit, upload
+  or paste the password into chat, command arguments or tmux buffers.
+- Use `scripts/scc_password.py` only as OpenSSH's password callback, with
+  `SSH_ASKPASS` set to its absolute local path and `SSH_ASKPASS_REQUIRE=force`.
+  Follow [the SSH handoff instructions](docs/protocol/scc-v3-runbook.md#local-ssh-password-handoff),
+  including strict host-key checking and one password attempt. Never invoke
+  callback mode directly or capture its output. Only the researcher runs
+  `--store` in their own Terminal when replacing the saved password.
+- Keep one controller of the existing local `remote` tmux session. Inspect
+  its current pane/process state and reuse the verified SCC username and host.
+  Restart only a confirmed failed or pending login; preserve working sessions
+  and active jobs. The callback cannot be added to an already-running SSH
+  process. Duo requires a separate response and the researcher's approval.
+- Credential access does not authorize research jobs, resume paused work or
+  change protocol gates. This file records the mechanism, not the secret or a
+  guarantee that a previous connection is still live.
 
 ## Canonical intent
 
