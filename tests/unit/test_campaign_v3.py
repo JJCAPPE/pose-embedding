@@ -551,8 +551,9 @@ def _capacity():
         ("quota_remaining_bytes", 200 * 2**30),
         ("compute_slack", 1.24),
         ("researcher_slack", 1.24),
-        ("final_lock_date", "2026-11-30"),
-        ("novel_completion_date", "2026-12-07"),
+        ("final_lock_date", "2026-12-24"),
+        ("novel_completion_date", "2027-01-06"),
+        ("novel_completion_date", "2026-11-28"),
         ("scientific_use_allowed", False),
         ("full_size_resident_rows", 76013),
         ("peak_host_bytes", 3),
@@ -786,6 +787,60 @@ def test_capacity_cannot_split_a_complete_job_across_short_windows(tmp_path):
         },
     )
     with pytest.raises(ValueError, match="usable allocation windows"):
+        _validate_capacity_availability(
+            tmp_path, CapacityReceipt.model_validate(payload)
+        )
+
+
+def test_adr0014_december_schedule_enforces_post_compute_delivery_window(tmp_path):
+    payload = _capacity()
+    payload["recorded_at"] = "2026-12-12T18:00:00Z"
+    payload["final_lock_date"] = "2026-12-14"
+    payload["novel_completion_date"] = "2026-12-26"
+    payload["allocation_calendar"] = _binding(
+        tmp_path,
+        "calendar.json",
+        {
+            "schema_version": 2,
+            "recorded_at": payload["recorded_at"],
+            "recorded_by": "researcher",
+            "access": "ordinary_queued_access",
+            "reserved": False,
+            "windows": [
+                {
+                    "resource_class": resource,
+                    "starts_at": f"{day}T{hour:02d}:00:00-05:00",
+                    "ends_at": f"{day}T{hour + 3:02d}:00:00-05:00",
+                    "job_wall_limit_seconds": 7200,
+                    "queue_allowance_seconds": 3600,
+                    "concurrent_scientific_processes": 1,
+                }
+                for day in ("2026-12-13", "2026-12-16")
+                for resource, hour in (("gpu", 14), ("cpu", 18))
+            ],
+        },
+    )
+    hours_payload = {
+        "recorded_at": payload["recorded_at"],
+        "recorded_by": "researcher",
+        "source": "confirmed hours",
+        "normal_weekly_hours": 5,
+        "contingency_weekly_hours": 10,
+        "guaranteed_weekly_hours": {
+            "2026-12-07": 5,
+            "2026-12-14": 5,
+            "2026-12-21": 5,
+            "2026-12-28": 5,
+        },
+    }
+    payload["researcher_availability"] = _binding(tmp_path, "hours.json", hours_payload)
+    _validate_capacity_availability(tmp_path, CapacityReceipt.model_validate(payload))
+
+    hours_payload["guaranteed_weekly_hours"].pop("2026-12-28")
+    payload["researcher_availability"] = _binding(
+        tmp_path, "hours-short.json", hours_payload
+    )
+    with pytest.raises(ValueError, match="confirmed planned hours"):
         _validate_capacity_availability(
             tmp_path, CapacityReceipt.model_validate(payload)
         )

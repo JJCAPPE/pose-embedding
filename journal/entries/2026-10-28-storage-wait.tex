@@ -36,3 +36,19 @@ records are \path{docs/protocol/week-5-execution.md},
 \path{docs/protocol/week-6-handoff.md},
 \path{docs/results/v3-report-draft.md} and
 \path{docs/results/v3-poster-copy.md} on the preparation branch.
+
+\subsection*{Local SSH password handoff}
+
+The researcher saved the SCC password through a hidden local terminal prompt.
+A small OpenSSH password callback reads the private file outside the repository
+and supplies it directly to SSH. The helper rejects unsafe file permissions
+and links, and keeps Duo responses separate from the saved password. Sixteen
+synthetic checks passed, including a terminal check that input echo is disabled;
+lint, formatting and workspace checks also passed.
+
+The existing local \texttt{remote} tmux session was reconnected successfully on
+28 October. Read-only account and hostname commands verified the SCC login.
+The project instructions now describe credential handling and the single
+controller rule. No research job was launched or resumed, and the storage
+hold and scientific gates remain unchanged. The credential is never part of
+this journal or the repository.

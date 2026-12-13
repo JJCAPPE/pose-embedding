@@ -41,6 +41,24 @@ automation remains paused. Later scientific stages stay closed.** The [incoming 
 and [October 12 engineering amendment](../decisions/0007-safe-validation-reuse-and-stage-capacity.md)
 govern this work.
 
+## December 12: timeline, four-group GPU schedule, and kernel-553.193.1 qualification authorized
+
+With all novel opening ledgers verified absent on SCC, `1,803.81 GB` project
+quota remaining, `2,044,169,551,872` filesystem bytes free, and `54` L40S GPUs
+idle (`10` `l40s` queue instances eligible at `36:00:00`), the researcher
+authorized [ADR0014](../decisions/0014-december-timeline-and-runtime-qualification.md)
+to lift the elapsed November 29 / December 6 / December 7–18 calendar cutoffs
+(`final_lock_date <= 2026-12-23`, `novel_completion_date <= 2027-01-05`, and a
+12-day post-compute delivery window), split post-opening novel evaluation across
+four sequential L40S allocations (`~24.8` hours maximum with the 25% margin)
+followed by the qualified four-part 12-hour CPU report sequence, and qualify
+SCC's updated RHEL 8.10 OS image (`4.18.0-553.193.1.el8_10.x86_64`, `libc`
+`d0b0d75395a0bc88265e35ee514f7a331bf64c1348d09215174d9386073d5972`, `libm`
+`f426bee68a8587bda8bfa971d5fd9740d72d7f3d8ebeb5cfd44cb395ca798610`) on CPU
+initialization/geometry/pytest and L40S 48-sample/12-layer parity before
+issuing canonical `selection-authorization.v3.json`. All scientific parameters
+and ADR0012 historical provenance remain unchanged.
+
 ## November 25: retained report qualification
 
 Independent inspection of job 8724028's retained synthetic fixture on SCC

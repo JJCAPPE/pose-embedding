@@ -9,7 +9,7 @@ import shutil
 import socket
 import subprocess
 import uuid
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
@@ -121,10 +121,12 @@ def _calendar_capacity(root, capacity, recorded_at, *, allocation=None):
         * capacity.compute_slack
         for resource in RESOURCE_CLASSES
     }
+    delivery_start = capacity.novel_completion_date + timedelta(days=1)
+    delivery_end = capacity.novel_completion_date + timedelta(days=12)
     delivery_hours = sum(
         hours
         for day, hours in availability.guaranteed_weekly_hours.items()
-        if date(2026, 12, 7) <= day <= date(2026, 12, 18)
+        if delivery_start <= day <= delivery_end
     )
     required_hours = (
         capacity.researcher_work_hours["final_analysis_delivery"]

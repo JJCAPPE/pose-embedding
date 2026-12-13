@@ -1146,3 +1146,20 @@ The queue check returned ten L40S instances for a 48-hour request and none for
 49 hours 29 minutes. Research Computing Services has been asked whether longer
 allocations and scheduled starts are available. Compatible GPU access and dated
 researcher hours before the November 29 locks remain outstanding.
+
+\subsection*{December 12: timeline extension, four-group GPU schedule, and kernel 553.193.1 qualification authorized}
+
+On 12 December, with all six novel opening paths verified absent on SCC,
+1,803.81 GB of project quota free, and 54 L40S GPUs available (10 \texttt{l40s}
+queue instances eligible at 36 hours; current queue cap \texttt{39:29:59}), the
+researcher authorized \path{docs/decisions/0014-december-timeline-and-runtime-qualification.md}
+to replace the elapsed November 29 and December 6 deadlines with protected
+bounds (\texttt{final\_lock\_date <= 2026-12-23},
+\texttt{novel\_completion\_date <= 2027-01-05}, and a 12-day post-compute
+delivery window), partition post-opening novel evaluation across four sequential
+L40S allocations ($\approx 24.8$ hours maximum including the 25\% margin,
+eliminating the two-job 49.5-hour walltime bottleneck without reducing the
+180-cell study), and qualify the updated RHEL 8.10 OS image (kernel
+\texttt{4.18.0-553.193.1.el8\_10.x86\_64} and updated \texttt{libc}/\texttt{libm})
+on CPU initialization, 43-panel geometry, candidate tests, and L40S 12-layer
+parity before genuine Week 5 admission.

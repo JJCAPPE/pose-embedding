@@ -491,3 +491,68 @@ def test_capture_rejects_login_node_before_running_commands(tmp_path, monkeypatc
         opening._capture_resources(tmp_path, resources)
     assert resources["job_id"] == ""
     assert "qstat_job" not in resources
+
+
+def test_adr0014_opening_checks_post_compute_delivery_window(tmp_path, capacity):
+    payload = capacity.model_dump(mode="json")
+    payload["recorded_at"] = "2026-12-12T18:00:00Z"
+    payload["final_lock_date"] = "2026-12-14"
+    payload["novel_completion_date"] = "2026-12-26"
+    payload["allocation_calendar"] = _bind(
+        tmp_path,
+        "calendar-dec.json",
+        {
+            "schema_version": 2,
+            "recorded_at": payload["recorded_at"],
+            "recorded_by": "researcher",
+            "access": "ordinary_queued_access",
+            "reserved": False,
+            "windows": [
+                {
+                    "resource_class": "gpu",
+                    "starts_at": f"2026-12-{day}T00:00:00-05:00",
+                    "ends_at": f"2026-12-{day}T12:00:00-05:00",
+                    "job_wall_limit_seconds": 7200,
+                    "queue_allowance_seconds": 3600,
+                    "concurrent_scientific_processes": 1,
+                }
+                for day in (15, 17, 19, 21)
+            ]
+            + [
+                {
+                    "resource_class": "cpu",
+                    "starts_at": "2026-12-23T00:00:00-05:00",
+                    "ends_at": "2026-12-23T12:00:00-05:00",
+                    "job_wall_limit_seconds": 7200,
+                    "queue_allowance_seconds": 3600,
+                    "concurrent_scientific_processes": 1,
+                }
+            ],
+        },
+    )
+    hours = {
+        "recorded_at": payload["recorded_at"],
+        "recorded_by": "researcher",
+        "source": "explicit confirmation",
+        "normal_weekly_hours": 5,
+        "contingency_weekly_hours": 10,
+        "guaranteed_weekly_hours": {
+            "2026-12-28": 5,
+            "2027-01-04": 5,
+        },
+    }
+    payload["researcher_availability"] = _bind(tmp_path, "hours-dec.json", hours)
+    summary = opening._calendar_capacity(
+        tmp_path,
+        CapacityReceipt.model_validate(payload),
+        datetime(2026, 12, 15, 6, tzinfo=UTC),
+    )
+    assert summary["confirmed_delivery_hours"] == 10
+    hours["guaranteed_weekly_hours"] = {"2026-12-14": 5, "2026-12-21": 5}
+    payload["researcher_availability"] = _bind(tmp_path, "hours-early.json", hours)
+    with pytest.raises(ValueError, match="delivery hours"):
+        opening._calendar_capacity(
+            tmp_path,
+            CapacityReceipt.model_validate(payload),
+            datetime(2026, 12, 15, 6, tzinfo=UTC),
+        )

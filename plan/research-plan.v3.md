@@ -1,13 +1,26 @@
 # Final v3 plan: frozen one-shot pose robustness
 
 Original decision: **2026-09-29**. Execution amendments: **2026-10-09**,
-**2026-10-12**, **2026-10-19**, **2026-10-25**, **2026-11-05**, **2026-11-10**, **2026-11-11** and **2026-11-14**. Delivery: **2026-12-18**. Status: **final planning
+**2026-10-12**, **2026-10-19**, **2026-10-25**, **2026-11-05**, **2026-11-10**, **2026-11-11**, **2026-11-14** and **2026-12-12**. Delivery: **January 2027 (post-compute 12-day window)**. Status: **final planning
 decision; implementation and measured campaign gates remain to be completed**.
 This document replaces the v3 draft. [Decision 0004](../docs/decisions/0004-frozen-one-shot-v3.md)
 records the change of direction from v2. It does not constitute a final-test
 lock, a completed experiment, or a change to the deployed tracker.
 
-**November 25 current execution status:** CPU qualification 8621649 and bounded
+**December 12 current execution status:** with the novel test split unopened,
+the researcher authorized [ADR0014](../docs/decisions/0014-december-timeline-and-runtime-qualification.md)
+to extend the elapsed November 29 / December 6 / December 7–18 calendar bounds
+(`final_lock_date <= 2026-12-23`, `novel_completion_date <= 2027-01-05`, and a
+12-day post-compute delivery window `[novel_completion_date + 1 day,
+novel_completion_date + 12 days]`), partition post-opening novel evaluation
+across four sequential L40S allocations (`~24.8` hours maximum with the 25%
+margin, fitting ordinary public `36:00:00` L40S limits without special queue
+exceptions), and qualify BU SCC's updated RHEL 8.10 node profile (`kernel
+4.18.0-553.193.1.el8_10.x86_64` with updated `libc`/`libm`) on CPU and L40S
+parity before genuine Week 5 admission. All scientific settings, tolerances,
+reserves, slack factors, and ADR0012 historical evidence remain unchanged.
+
+**November 25 historical execution status:** CPU qualification 8621649 and bounded
 GPU parity 8622248 are independently accepted under
 [ADR0013](../docs/decisions/0013-kernel-184-qualification.md) on the authorized
 kernel-553.184.2 profile. The accepted single admission-prefix measurement
