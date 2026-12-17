@@ -12,7 +12,7 @@ authorizes updated protected calendar bounds (`final_lock_date <= 2026-12-23`,
 `[novel_completion_date + 1 day, novel_completion_date + 12 days]`), a
 four-allocation post-opening L40S execution schedule within ordinary public
 `36:00:00` limits, and bounded runtime qualification of the updated RHEL 8.10
-node profile (`Linux-4.18.0-553.193.1.el8_10.x86_64-x86_64-with-glibc2.28`,
+node profile (`Linux-4.18.0-553.197.1.el8_10.x86_64-x86_64-with-glibc2.28`,
 `libc` `d0b0d75395a0bc88265e35ee514f7a331bf64c1348d09215174d9386073d5972`,
 `libm` `f426bee68a8587bda8bfa971d5fd9740d72d7f3d8ebeb5cfd44cb395ca798610`)
 derived from accepted CPU `8621649`. Complete CPU initialization/geometry/pytest

@@ -1,4 +1,4 @@
-# 0014 — Extend campaign calendar bounds, partition GPU evaluation, and qualify SCC kernel 553.193.1
+# 0014 — Extend campaign calendar bounds, partition GPU evaluation, and qualify SCC kernel 553.197.1
 
 Date: 2026-12-12. Status: **researcher-authorized, result-blind timeline, grouping, and runtime amendment.**
 
@@ -6,10 +6,12 @@ On December 12, 2026, with the novel test split still completely unopened, the
 researcher authorized disregarding the elapsed November 29 / December 6 /
 December 7–18 calendar cutoffs and completing the full declared v3 study without
 reducing any scientific comparison, seed, epoch, corruption condition, or
-validation safeguard. Live SCC inspection on December 12 also observed an
-updated RHEL 8.10 OS image (`4.18.0-553.193.1.el8_10.x86_64` with updated
+validation safeguard. Live SCC inspection on December 12–16 also observed an
+updated RHEL 8.10 OS image (`4.18.0-553.197.1.el8_10.x86_64`, following an
+intermediate `553.193.1` login-node rollout during the December 11–15 cluster
+maintenance window, with updated
 `libc-2.28.so` and `libm-2.28.so`) and ordinary public L40S queue limits up to
-`39:29:59` (`10` eligible `l40s` instances at `36:00:00`, `54` L40S GPUs idle,
+`48:00:00` (`54` L40S GPUs idle
 and `1,803.81 GB` project quota remaining).
 
 ## Problem
@@ -26,12 +28,13 @@ and `1,803.81 GB` project quota remaining).
    `2026-12-07..2026-12-18`.
 2. **Cluster OS patch since November 25:** BU updated the RHEL 8.10 node image
    from kernel `4.18.0-553.184.2.el8_10.x86_64` to
-   `4.18.0-553.193.1.el8_10.x86_64` and updated two system libraries relative to
+   `4.18.0-553.197.1.el8_10.x86_64` (observed directly on `scc-h30` in startup
+   probe `9242623` and on `scc1` on December 16) and updated two system libraries relative to
    accepted CPU `8621649`:
 
-| Component | Accepted 8621649 identity | Candidate 553.193.1 identity | Bytes |
+| Component | Accepted 8621649 identity | Candidate 553.197.1 identity | Bytes |
 | --- | --- | --- | ---: |
-| `runtime.platform` | `Linux-4.18.0-553.184.2.el8_10.x86_64-x86_64-with-glibc2.28` | `Linux-4.18.0-553.193.1.el8_10.x86_64-x86_64-with-glibc2.28` | — |
+| `runtime.platform` | `Linux-4.18.0-553.184.2.el8_10.x86_64-x86_64-with-glibc2.28` | `Linux-4.18.0-553.197.1.el8_10.x86_64-x86_64-with-glibc2.28` | — |
 | `libc` | `867aee8b9dc11ef71edf63c8300105d9e7a2df3ca4235c9528f8685de64161ea` | `d0b0d75395a0bc88265e35ee514f7a331bf64c1348d09215174d9386073d5972` | 2,289,048 |
 | `libm` | `073ed2ff274c157a265463b211227835149a973000b86d00303c9a9b6ca22994` | `f426bee68a8587bda8bfa971d5fd9740d72d7f3d8ebeb5cfd44cb395ca798610` | 1,597,240 |
 
